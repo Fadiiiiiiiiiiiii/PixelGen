@@ -1,0 +1,7 @@
+Dataset: Pixel Art Landscapes 20K by cosmicproc.
+Source: https://huggingface.co/datasets/cosmicproc/pixel-art-landscapes-20k
+Pinned revision: b5056c8bd1ce21a48897d6a4986c79b792e9a6a9
+License: Apache License 2.0, included in APACHE-2.0.txt.
+
+This archive repackages the author-provided 64 x 64 column as RGB PNG files.
+It includes the original project split manifest and the 2,000 test images only.

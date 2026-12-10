@@ -24,8 +24,9 @@ class VAE(nn.Module):
     latent_channels = 4
     latent_size = SIZE // 8
 
-    def __init__(self, classes, width):
+    def __init__(self, classes, width, image_size=SIZE):
         super().__init__()
+        self.latent_size = image_size // 8
         self.encoder = nn.Sequential(conv_down(3, width), conv_down(width, 2 * width),
                                      conv_down(2 * width, 3 * width))
         self.stats = nn.Conv2d(3 * width, 2 * self.latent_channels, 3, padding=1)
@@ -51,16 +52,16 @@ class VAE(nn.Module):
 class Generator(nn.Module):
     noise_dim = 128
 
-    def __init__(self, classes, width):
+    def __init__(self, classes, width, image_size=SIZE):
         super().__init__()
         self.width = width
         self.condition = nn.Embedding(classes, 32)
         self.stem = nn.Linear(self.noise_dim + 32, 8 * 8 * 4 * width)
-        self.decoder = nn.Sequential(conv_up(4 * width, 4 * width),
-                                     conv_up(4 * width, 3 * width),
-                                     conv_up(3 * width, 2 * width),
-                                     conv_up(2 * width, width), conv_up(width, width),
-                                     nn.Conv2d(width, 3, 3, padding=1), nn.Tanh())
+        blocks = [conv_up(4 * width, 3 * width), conv_up(3 * width, 2 * width),
+                  conv_up(2 * width, width)]
+        if image_size == SIZE:
+            blocks = [conv_up(4 * width, 4 * width), *blocks, conv_up(width, width)]
+        self.decoder = nn.Sequential(*blocks, nn.Conv2d(width, 3, 3, padding=1), nn.Tanh())
 
     def forward(self, noise, label):
         features = self.stem(torch.cat((noise, self.condition(label)), 1))
@@ -112,12 +113,14 @@ class SpatialAttention(nn.Module):
         def heads(v):
             return v.reshape(batch, 4, channels // 4, height * width).transpose(-1, -2)
         q, k, v = map(heads, self.qkv(self.norm(x)).chunk(3, dim=1))
-        result = F.scaled_dot_product_attention(q, k, v)
+        # A single spatial token has attention weight 1. Avoid dispatching a
+        # fused CUDA kernel on its degenerate sequence stride.
+        result = v if height * width == 1 else F.scaled_dot_product_attention(q, k, v)
         return x + self.out(result.transpose(-1, -2).reshape_as(x))
 
 
 class Denoiser(nn.Module):
-    def __init__(self, classes, width, latent=False):
+    def __init__(self, classes, width, latent=False, image_size=SIZE):
         super().__init__()
         self.null_label = classes
         self.latent = latent
@@ -125,7 +128,8 @@ class Denoiser(nn.Module):
         self.pack = nn.Identity() if latent else nn.PixelUnshuffle(2)
         self.unpack = nn.Identity() if latent else nn.PixelShuffle(2)
         channels = VAE.latent_channels if latent else 12
-        self.shape = (VAE.latent_channels, VAE.latent_size, VAE.latent_size) if latent else (3, SIZE, SIZE)
+        latent_size = image_size // 8
+        self.shape = (VAE.latent_channels, latent_size, latent_size) if latent else (3, image_size, image_size)
         condition_width = width * 4
         self.register_buffer("frequencies", torch.exp(-math.log(10000) * torch.arange(width // 2) / (width // 2)))
         self.time = nn.Sequential(nn.Linear(width, condition_width), nn.SiLU(),

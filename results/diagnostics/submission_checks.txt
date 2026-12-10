@@ -1,0 +1,8 @@
+test_blind_panel_and_diagnostics_are_present (test_submission.SubmissionTest.test_blind_panel_and_diagnostics_are_present) ... ok
+test_checkpoints_and_reference_split_match_protocol (test_submission.SubmissionTest.test_checkpoints_and_reference_split_match_protocol) ... ok
+test_recorded_requests_scores_and_example_images_agree (test_submission.SubmissionTest.test_recorded_requests_scores_and_example_images_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.623s
+
+OK

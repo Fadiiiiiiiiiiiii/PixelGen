@@ -12,3 +12,9 @@ runs/
 *.part
 results/*
 !results/.gitkeep
+
+!checkpoints/*/best.pt
+!results/diagnostics/
+!results/fidelity/
+!results/human/
+!results/test/

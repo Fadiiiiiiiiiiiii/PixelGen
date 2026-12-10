@@ -1,0 +1,208 @@
+{
+  "training_seconds": 1238.5648658399987,
+  "peak_bytes": 62604800,
+  "history": [
+    {
+      "epoch": 1,
+      "epsilon_mse": 0.4154459639266133,
+      "validation": 0.5318096876144409
+    },
+    {
+      "epoch": 2,
+      "epsilon_mse": 0.24070027746260167,
+      "validation": 0.3017267882823944
+    },
+    {
+      "epoch": 3,
+      "epsilon_mse": 0.2243041622824967,
+      "validation": 0.2529017925262451
+    },
+    {
+      "epoch": 4,
+      "epsilon_mse": 0.21925561659038068,
+      "validation": 0.2397439330816269
+    },
+    {
+      "epoch": 5,
+      "epsilon_mse": 0.21656052046641708,
+      "validation": 0.23417237401008606
+    },
+    {
+      "epoch": 6,
+      "epsilon_mse": 0.2158185572810471,
+      "validation": 0.23091399669647217
+    },
+    {
+      "epoch": 7,
+      "epsilon_mse": 0.2062567731309682,
+      "validation": 0.22829674184322357
+    },
+    {
+      "epoch": 8,
+      "epsilon_mse": 0.2099249700754881,
+      "validation": 0.22623026371002197
+    },
+    {
+      "epoch": 9,
+      "epsilon_mse": 0.20619252687692644,
+      "validation": 0.22462940216064453
+    },
+    {
+      "epoch": 10,
+      "epsilon_mse": 0.2057379440367222,
+      "validation": 0.2232985645532608
+    },
+    {
+      "epoch": 11,
+      "epsilon_mse": 0.20810360761731864,
+      "validation": 0.2220333218574524
+    },
+    {
+      "epoch": 12,
+      "epsilon_mse": 0.20792292142286897,
+      "validation": 0.2211616337299347
+    },
+    {
+      "epoch": 13,
+      "epsilon_mse": 0.20282029210217298,
+      "validation": 0.22045405209064484
+    },
+    {
+      "epoch": 14,
+      "epsilon_mse": 0.20209404436126352,
+      "validation": 0.21975405514240265
+    },
+    {
+      "epoch": 15,
+      "epsilon_mse": 0.20452158065140247,
+      "validation": 0.21922895312309265
+    },
+    {
+      "epoch": 16,
+      "epsilon_mse": 0.2020632282309234,
+      "validation": 0.21833536028862
+    },
+    {
+      "epoch": 17,
+      "epsilon_mse": 0.2026776000112295,
+      "validation": 0.2179134488105774
+    },
+    {
+      "epoch": 18,
+      "epsilon_mse": 0.20298373882099985,
+      "validation": 0.2174539566040039
+    },
+    {
+      "epoch": 19,
+      "epsilon_mse": 0.19954360338300467,
+      "validation": 0.21683913469314575
+    },
+    {
+      "epoch": 20,
+      "epsilon_mse": 0.20220709467306733,
+      "validation": 0.21636788547039032
+    },
+    {
+      "epoch": 21,
+      "epsilon_mse": 0.19768849124759436,
+      "validation": 0.2160668671131134
+    },
+    {
+      "epoch": 22,
+      "epsilon_mse": 0.20140609295293688,
+      "validation": 0.21584846079349518
+    },
+    {
+      "epoch": 23,
+      "epsilon_mse": 0.19855920408107341,
+      "validation": 0.21539446711540222
+    },
+    {
+      "epoch": 24,
+      "epsilon_mse": 0.19919490157626568,
+      "validation": 0.21509572863578796
+    },
+    {
+      "epoch": 25,
+      "epsilon_mse": 0.19875706949084998,
+      "validation": 0.21485252678394318
+    },
+    {
+      "epoch": 26,
+      "epsilon_mse": 0.19741542855277658,
+      "validation": 0.21445807814598083
+    },
+    {
+      "epoch": 27,
+      "epsilon_mse": 0.19843888228759168,
+      "validation": 0.2141769975423813
+    },
+    {
+      "epoch": 28,
+      "epsilon_mse": 0.19741657319664954,
+      "validation": 0.21372681856155396
+    },
+    {
+      "epoch": 29,
+      "epsilon_mse": 0.19648270654678346,
+      "validation": 0.21348053216934204
+    },
+    {
+      "epoch": 30,
+      "epsilon_mse": 0.19636494564265014,
+      "validation": 0.2129780799150467
+    },
+    {
+      "epoch": 31,
+      "epsilon_mse": 0.2005834996625781,
+      "validation": 0.21269427239894867
+    },
+    {
+      "epoch": 32,
+      "epsilon_mse": 0.19359094961732626,
+      "validation": 0.21236282587051392
+    },
+    {
+      "epoch": 33,
+      "epsilon_mse": 0.19863025387004019,
+      "validation": 0.21231584250926971
+    },
+    {
+      "epoch": 34,
+      "epsilon_mse": 0.19921019281819463,
+      "validation": 0.21209116280078888
+    },
+    {
+      "epoch": 35,
+      "epsilon_mse": 0.19584606595523654,
+      "validation": 0.21163606643676758
+    },
+    {
+      "epoch": 36,
+      "epsilon_mse": 0.19971487798541784,
+      "validation": 0.2113652527332306
+    },
+    {
+      "epoch": 37,
+      "epsilon_mse": 0.19699486239627004,
+      "validation": 0.211082324385643
+    },
+    {
+      "epoch": 38,
+      "epsilon_mse": 0.20012087758257985,
+      "validation": 0.2111164778470993
+    },
+    {
+      "epoch": 39,
+      "epsilon_mse": 0.1948707666862756,
+      "validation": 0.2110278159379959
+    },
+    {
+      "epoch": 40,
+      "epsilon_mse": 0.1946687176320702,
+      "validation": 0.21083202958106995
+    }
+  ],
+  "parameters": 1708036,
+  "device": "NVIDIA L4"
+}

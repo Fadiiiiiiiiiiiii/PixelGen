@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "resolution": 256,
+  "timesteps": 1000,
+  "condition_dropout": 0.1,
+  "ema": 0.999,
+  "guidance": 3.0,
+  "guidance_grid": [0.0, 1.0, 3.0, 5.0],
+  "per_class": 100,
+  "modes": {
+    "smoke": {"timesteps": 12, "epochs": 1, "steps": 2, "interval": 2, "width": 16, "batch": [2, 2, 2, 2, 2], "valid_per_class": 1},
+    "pilot": {"epochs": 3, "steps": 120, "interval": 60, "width": 32, "batch": [32, 16, 16, 4, 16], "valid_per_class": 4},
+    "full": {"epochs": 40, "steps": null, "interval": 250, "width": 32, "batch": [32, 16, 16, 4, 16], "valid_per_class": 24}
+  },
+  "lr": {"classifier": 0.0003, "vae": 0.0002, "gan": 0.0002, "pixel": 0.0001, "latent": 0.0001}
+}

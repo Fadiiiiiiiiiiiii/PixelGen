@@ -1,6 +1,7 @@
 """Training, checkpoints, and validation metrics."""
 import argparse
 import copy
+import hashlib
 import os
 import time
 from collections import defaultdict
@@ -12,7 +13,7 @@ from PIL import Image
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from .data import fingerprint, gallery, json_save, load_json, manifest
+from .data import SIZE, fingerprint, gallery, json_save, load_json, manifest
 from .diffusion import Schedule, autocast, denoise, seeded_noise, synchronize
 from .models import Classifier, Denoiser, Discriminator, Generator, VAE
 
@@ -66,15 +67,15 @@ def as_images(batch):
     return [Image.fromarray(row.permute(1, 2, 0).cpu().numpy(), "RGB") for row in batch]
 
 
-def make_models(stage, classes, width):
+def make_models(stage, classes, width, image_size=SIZE):
     if stage == "classifier":
         return Classifier(classes), None
     if stage == "vae":
-        return VAE(classes, width), None
+        return VAE(classes, width, image_size=image_size), None
     if stage == "gan":
-        return Generator(classes, width), Discriminator(classes, width)
+        return Generator(classes, width, image_size=image_size), Discriminator(classes, width)
     if stage in {"pixel", "latent"}:
-        return Denoiser(classes, width, latent=stage == "latent"), None
+        return Denoiser(classes, width, latent=stage == "latent", image_size=image_size), None
     raise ValueError(f"Unknown level: {stage}")
 
 
@@ -88,8 +89,14 @@ def load_best(run, stage, device):
     path = Path(run) / stage / "best.pt"
     if not path.exists():
         raise FileNotFoundError(f"Train the {stage} stage before this step: {path}")
+    return load_checkpoint(path, stage, device)
+
+
+def load_checkpoint(path, stage, device):
     ckpt = torch.load(path, weights_only=True, map_location="cpu")
-    model, _ = make_models(stage, len(ckpt["classes"]), ckpt["width"])
+    if ckpt.get("stage") != stage:
+        raise ValueError(f"{path} is not a {stage} checkpoint.")
+    model, _ = make_models(stage, len(ckpt["classes"]), ckpt["width"], ckpt.get("image_size", SIZE))
     model.load_state_dict(ckpt["model"])
     return model.to(device).eval().requires_grad_(False), ckpt
 
@@ -216,9 +223,11 @@ def plot_history(path, history):
     plt.close(fig)
 
 
-def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, config=CONFIG):
+def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, config=CONFIG,
+          init_pixel=None):
     cfg = load_json(config)
     settings = cfg["modes"][mode]
+    polish = cfg.get("landscape_polish") if stage == "pixel" else None
     epochs = settings["epochs"] if epochs is None else epochs
     if epochs < 1:
         raise ValueError("The number of epochs must be positive.")
@@ -228,6 +237,11 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
     info = manifest(data)
     if info["smoke"] != (mode == "smoke"):
         raise ValueError("The mode and dataset preparation do not match.")
+    image_size = info.get("size", SIZE)
+    if image_size != SIZE:
+        if image_size != 64:
+            raise ValueError(f"Unsupported image size: {image_size}")
+        cfg["resolution"] = image_size
     classes = info["classes"]
     train_set = Landscapes(data, "train")
     val_set = Landscapes(data, "val", settings["valid_per_class"])
@@ -236,7 +250,22 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
     directory = Path(run) / stage
     directory.mkdir(parents=True, exist_ok=True)
     last = directory / "last.pt"
-    model, discriminator = make_models(stage, len(classes), width)
+    model, discriminator = make_models(stage, len(classes), width, image_size)
+    parent_hash = None
+    if init_pixel is not None:
+        if stage != "pixel":
+            raise ValueError("Warm start is supported only for pixel diffusion.")
+        with Path(init_pixel).open("rb") as file:
+            parent_hash = hashlib.file_digest(file, "sha256").hexdigest()
+        if not last.exists():
+            parent = torch.load(init_pixel, weights_only=True, map_location="cpu")
+            if (parent.get("stage"), parent.get("classes"), parent.get("width"),
+                parent.get("image_size", SIZE), parent.get("timesteps")) != (
+                stage, classes, width, image_size, settings.get("timesteps", cfg["timesteps"]
+            )):
+                raise ValueError("The initial checkpoint does not match the pixel architecture.")
+            model.load_state_dict(parent["model"])
+            print("Initialized pixel model from the existing checkpoint.", flush=True)
     model = model.to(device)
     model_d = discriminator.to(device) if discriminator is not None else None
     auxiliary, auxiliary_info = load_best(run, "classifier", device) if stage == "gan" else (None, None)
@@ -245,7 +274,6 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
     vae, vae_info = load_best(run, "vae", device) if stage == "latent" else (None, None)
     vae_id = None
     if vae_info:
-        import hashlib
         if vae_info["data_id"] != check_id:
             raise ValueError("The VAE must use the same split.")
         vae_id = hashlib.sha256((Path(run) / "vae/best.pt").read_bytes()).hexdigest()
@@ -257,6 +285,10 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
     identity = {"classes": classes, "width": width, "data_id": check_id, "mode": mode,
                 "stage": stage, "config": cfg, "vae_id": vae_id, "epochs": epochs,
                 "timesteps": schedule.steps}
+    if image_size != SIZE:
+        identity["image_size"] = image_size
+    if parent_hash is not None:
+        identity["init_checkpoint_sha256"] = parent_hash
     nparams = sum(p.numel() for p in model.parameters())
     if model_d is not None:
         nparams += sum(p.numel() for p in model_d.parameters())
@@ -324,8 +356,12 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
                         if vae is not None:
                             with torch.no_grad():
                                 x = vae.encode(x)[0].float() / scale
-                        loss = schedule.loss(model, x, y, cfg["condition_dropout"])
-                        values = {"epsilon_mse": loss}
+                        if polish:
+                            values = schedule.landscape_losses(model, x, y, cfg["condition_dropout"], polish)
+                            loss = values["total"]
+                        else:
+                            loss = schedule.loss(model, x, y, cfg["condition_dropout"])
+                            values = {"epsilon_mse": loss}
                     optim.zero_grad(set_to_none=True)
                     loss.backward()
                     if ema is not None:
@@ -355,13 +391,18 @@ def train(stage, data, run, mode, *, device="auto", workers=2, epochs=None, conf
         score = validation(stage, scoring_model, auxiliary, loader(val_set, batch, device, workers),
                            device, schedule, cfg, vae, scale)
         history.append({"epoch": epoch + 1, **{k: v / steps for k, v in totals.items()}, "validation": score})
-        if score < best:
-            best = score
-            atomic_checkpoint(directory / "best.pt", {
+        milestone = polish and epoch + 1 in polish["review_epochs"]
+        if score < best or milestone:
+            checkpoint = {
                 **identity, "model": select_state(model, ema), "scale": scale,
                 "epoch": epoch + 1, "validation": score, "parameters": nparams,
                 "inference_parameters": sum(p.numel() for p in model.parameters()),
-            })
+            }
+            if score < best:
+                best = score
+                atomic_checkpoint(directory / "best.pt", checkpoint)
+            if milestone:
+                atomic_checkpoint(directory / f"epoch_{epoch + 1:03d}.pt", checkpoint)
         json_save(directory / "metrics.json", {"training_seconds": train_seconds, "peak_bytes": peak,
                                              "history": history, "parameters": nparams,
                                              "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU"})

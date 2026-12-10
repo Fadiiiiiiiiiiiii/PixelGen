@@ -1,0 +1,20 @@
+{
+  "classes": [
+    "desert",
+    "jungle_swamp",
+    "rainforest",
+    "savanna",
+    "snowy_bog",
+    "steppe",
+    "taiga",
+    "temperate_forest",
+    "tundra"
+  ],
+  "size": 64,
+  "sha256": {
+    "vae": "7bb11e9da5322b4fbaa3f659d4dacc80286cde7be8d52ea6e038a9d78a823df7",
+    "gan": "7a25c9a423a80c9bb9729822f99d1bf5245bf60cc73880adf462d3c162c0cf72",
+    "pixel": "3b55da6604b110e45345b97c2c5622b7beafac568610de09c9fe6df81729cd4e",
+    "latent": "8fb89cdd119a3a43ba77ad54c8210a295748c3cf2f5b702d9f56a9d2ec9d153f"
+  }
+}

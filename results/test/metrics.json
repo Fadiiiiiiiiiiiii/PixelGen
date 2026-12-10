@@ -1,0 +1,506 @@
+[
+  {
+    "class_accuracy": 0.15444444306194782,
+    "coverage": 1.0,
+    "diversity": 0.5539580517345004,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.11999999731779099,
+        "diversity": 0.5571527481079102,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 1.098798858491798
+      },
+      "jungle_swamp": {
+        "accuracy": 0.0,
+        "diversity": 0.5577520132064819,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 1.0726132201289653
+      },
+      "rainforest": {
+        "accuracy": 0.3100000023841858,
+        "diversity": 0.5463985800743103,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 1.231649977270283
+      },
+      "savanna": {
+        "accuracy": 0.009999999776482582,
+        "diversity": 0.5568892359733582,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 1.066568438947538
+      },
+      "snowy_bog": {
+        "accuracy": 0.07999999821186066,
+        "diversity": 0.5550302863121033,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 1.088865832262615
+      },
+      "steppe": {
+        "accuracy": 0.2800000011920929,
+        "diversity": 0.5553364157676697,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 1.025971270158515
+      },
+      "taiga": {
+        "accuracy": 0.10999999940395355,
+        "diversity": 0.5461729764938354,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 1.2638128777374273
+      },
+      "temperate_forest": {
+        "accuracy": 0.1599999964237213,
+        "diversity": 0.5654909014701843,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 1.188438229944917
+      },
+      "tundra": {
+        "accuracy": 0.3199999928474426,
+        "diversity": 0.5453993082046509,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 1.1009687805558301
+      }
+    },
+    "kid": 0.3749765455722809,
+    "kid_std": 0.011617781594395638,
+    "variant": "vae",
+    "stage": "vae",
+    "steps": 0,
+    "guidance": 0,
+    "latency_seconds": 0.00048527370444377186,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 0.43674633399939466,
+        "seconds_per_image": 0.00048527370444377186
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 363.6150788409982,
+    "peak_bytes": 76407296,
+    "best_epoch": 34,
+    "parameters": 246667,
+    "inference_parameters": 246667
+  },
+  {
+    "class_accuracy": 0.7788888878292508,
+    "coverage": 1.0,
+    "diversity": 0.4710122048854828,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.7599999904632568,
+        "diversity": 0.44904449582099915,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 0.8855912155073398
+      },
+      "jungle_swamp": {
+        "accuracy": 0.7799999713897705,
+        "diversity": 0.46968671679496765,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 0.903254797516519
+      },
+      "rainforest": {
+        "accuracy": 0.7300000190734863,
+        "diversity": 0.4857337474822998,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 1.0949039416695066
+      },
+      "savanna": {
+        "accuracy": 0.5799999833106995,
+        "diversity": 0.5003601908683777,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 0.9583025729581685
+      },
+      "snowy_bog": {
+        "accuracy": 0.6499999761581421,
+        "diversity": 0.477190226316452,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 0.9361581624276827
+      },
+      "steppe": {
+        "accuracy": 0.8500000238418579,
+        "diversity": 0.4751371741294861,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 0.8778050136821878
+      },
+      "taiga": {
+        "accuracy": 0.9399999976158142,
+        "diversity": 0.4457451403141022,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 1.031428636645843
+      },
+      "temperate_forest": {
+        "accuracy": 0.9200000166893005,
+        "diversity": 0.44061172008514404,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 0.9259915789088657
+      },
+      "tundra": {
+        "accuracy": 0.800000011920929,
+        "diversity": 0.4956004321575165,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 1.0004424193927688
+      }
+    },
+    "kid": 0.10781636089086533,
+    "kid_std": 0.008420489728450775,
+    "variant": "gan",
+    "stage": "gan",
+    "steps": 0,
+    "guidance": 0,
+    "latency_seconds": 0.0005287952488909771,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 0.4759157240018794,
+        "seconds_per_image": 0.0005287952488909771
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 1068.0757285569987,
+    "peak_bytes": 163655680,
+    "best_epoch": 12,
+    "parameters": 2098052,
+    "inference_parameters": 1504963
+  },
+  {
+    "class_accuracy": 0.74222222632832,
+    "coverage": 1.0,
+    "diversity": 0.5348289046022627,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.9200000166893005,
+        "diversity": 0.4920167922973633,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 0.9703398064015819
+      },
+      "jungle_swamp": {
+        "accuracy": 0.7099999785423279,
+        "diversity": 0.557538628578186,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 1.072202860026513
+      },
+      "rainforest": {
+        "accuracy": 0.699999988079071,
+        "diversity": 0.5525854229927063,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 1.2455958863880938
+      },
+      "savanna": {
+        "accuracy": 0.46000000834465027,
+        "diversity": 0.5369405746459961,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 1.0283622550304985
+      },
+      "snowy_bog": {
+        "accuracy": 0.7099999785423279,
+        "diversity": 0.5391631722450256,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 1.057737515861987
+      },
+      "steppe": {
+        "accuracy": 0.8500000238418579,
+        "diversity": 0.5331606268882751,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 0.9850020096573672
+      },
+      "taiga": {
+        "accuracy": 0.8600000143051147,
+        "diversity": 0.4994278848171234,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 1.1556474221499113
+      },
+      "temperate_forest": {
+        "accuracy": 0.7400000095367432,
+        "diversity": 0.5396103858947754,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 1.134047621642402
+      },
+      "tundra": {
+        "accuracy": 0.7300000190734863,
+        "diversity": 0.5630166530609131,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 1.1365319842329284
+      }
+    },
+    "kid": 0.10364753007888794,
+    "kid_std": 0.00911643635481596,
+    "variant": "pixel_ddim50",
+    "stage": "pixel",
+    "steps": 50,
+    "guidance": 3.0,
+    "latency_seconds": 0.20876808294777674,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 187.89127465299907,
+        "seconds_per_image": 0.20876808294777674
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 4871.895105022993,
+    "peak_bytes": 75427328,
+    "best_epoch": 40,
+    "parameters": 1712652,
+    "inference_parameters": 1712652
+  },
+  {
+    "class_accuracy": 0.7266666624281142,
+    "coverage": 1.0,
+    "diversity": 0.534124493598938,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.8899999856948853,
+        "diversity": 0.4869987368583679,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 0.9604433577042694
+      },
+      "jungle_swamp": {
+        "accuracy": 0.7799999713897705,
+        "diversity": 0.5572997331619263,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 1.0717434401129293
+      },
+      "rainforest": {
+        "accuracy": 0.699999988079071,
+        "diversity": 0.5604280233383179,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 1.2632740775285223
+      },
+      "savanna": {
+        "accuracy": 0.3799999952316284,
+        "diversity": 0.5126211047172546,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 0.981784987232185
+      },
+      "snowy_bog": {
+        "accuracy": 0.7400000095367432,
+        "diversity": 0.5346421003341675,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 1.0488680165745778
+      },
+      "steppe": {
+        "accuracy": 0.8799999952316284,
+        "diversity": 0.5211350917816162,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 0.9627851098153868
+      },
+      "taiga": {
+        "accuracy": 0.8500000238418579,
+        "diversity": 0.5012387633323669,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 1.1598376909586587
+      },
+      "temperate_forest": {
+        "accuracy": 0.699999988079071,
+        "diversity": 0.5557032227516174,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 1.1678684001893511
+      },
+      "tundra": {
+        "accuracy": 0.6200000047683716,
+        "diversity": 0.5770536661148071,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 1.1648677611803995
+      }
+    },
+    "kid": 0.12740936875343323,
+    "kid_std": 0.010774479247629642,
+    "variant": "pixel_ddim10",
+    "stage": "pixel",
+    "steps": 10,
+    "guidance": 3.0,
+    "latency_seconds": 0.0427269529211109,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 38.45425762899981,
+        "seconds_per_image": 0.0427269529211109
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 4871.895105022993,
+    "peak_bytes": 75427328,
+    "best_epoch": 40,
+    "parameters": 1712652,
+    "inference_parameters": 1712652
+  },
+  {
+    "class_accuracy": 0.7244444522592757,
+    "coverage": 1.0,
+    "diversity": 0.42333532373110455,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.949999988079071,
+        "diversity": 0.38737863302230835,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 0.7639757700460715
+      },
+      "jungle_swamp": {
+        "accuracy": 0.7200000286102295,
+        "diversity": 0.4766196012496948,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 0.916587431632918
+      },
+      "rainforest": {
+        "accuracy": 0.9800000190734863,
+        "diversity": 0.31326743960380554,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 0.7061435533289143
+      },
+      "savanna": {
+        "accuracy": 0.38999998569488525,
+        "diversity": 0.4473170042037964,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 0.8567129117775888
+      },
+      "snowy_bog": {
+        "accuracy": 0.9200000166893005,
+        "diversity": 0.39849746227264404,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 0.7817776463968441
+      },
+      "steppe": {
+        "accuracy": 0.9100000262260437,
+        "diversity": 0.42506930232048035,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 0.7853057707448946
+      },
+      "taiga": {
+        "accuracy": 0.9300000071525574,
+        "diversity": 0.4284660220146179,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 0.9914457499731569
+      },
+      "temperate_forest": {
+        "accuracy": 0.3799999952316284,
+        "diversity": 0.4827927350997925,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 1.0146393903784405
+      },
+      "tundra": {
+        "accuracy": 0.3400000035762787,
+        "diversity": 0.4506097137928009,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 0.9096220322210542
+      }
+    },
+    "kid": 0.16759200394153595,
+    "kid_std": 0.010640235617756844,
+    "variant": "latent_ddim50",
+    "stage": "latent",
+    "steps": 50,
+    "guidance": 3.0,
+    "latency_seconds": 0.19285578934333192,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 173.57021040899872,
+        "seconds_per_image": 0.19285578934333192
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 1238.5648658399987,
+    "peak_bytes": 62604800,
+    "best_epoch": 40,
+    "parameters": 1708036,
+    "inference_parameters": 1954703
+  },
+  {
+    "class_accuracy": 0.8444444404708015,
+    "coverage": 1.0,
+    "diversity": 0.46122252609994674,
+    "reference_diversity": 0.49413279361195034,
+    "low_diversity_classes": [],
+    "per_class": {
+      "desert": {
+        "accuracy": 0.949999988079071,
+        "diversity": 0.39006489515304565,
+        "reference_diversity": 0.5070561766624451,
+        "diversity_ratio": 0.769273530441022
+      },
+      "jungle_swamp": {
+        "accuracy": 0.9200000166893005,
+        "diversity": 0.4715307950973511,
+        "reference_diversity": 0.5199936032295227,
+        "diversity_ratio": 0.9068011455695151
+      },
+      "rainforest": {
+        "accuracy": 0.8899999856948853,
+        "diversity": 0.4370630979537964,
+        "reference_diversity": 0.4436313807964325,
+        "diversity_ratio": 0.9851942781170161
+      },
+      "savanna": {
+        "accuracy": 0.5899999737739563,
+        "diversity": 0.48816874623298645,
+        "reference_diversity": 0.5221317410469055,
+        "diversity_ratio": 0.9349532078899835
+      },
+      "snowy_bog": {
+        "accuracy": 0.7099999785423279,
+        "diversity": 0.5226660370826721,
+        "reference_diversity": 0.5097324848175049,
+        "diversity_ratio": 1.0253732156580089
+      },
+      "steppe": {
+        "accuracy": 0.8700000047683716,
+        "diversity": 0.4558527171611786,
+        "reference_diversity": 0.5412787199020386,
+        "diversity_ratio": 0.8421774224630141
+      },
+      "taiga": {
+        "accuracy": 0.9800000190734863,
+        "diversity": 0.42342811822891235,
+        "reference_diversity": 0.4321628510951996,
+        "diversity_ratio": 0.9797883301534331
+      },
+      "temperate_forest": {
+        "accuracy": 0.8600000143051147,
+        "diversity": 0.47382915019989014,
+        "reference_diversity": 0.4758269190788269,
+        "diversity_ratio": 0.9958014799103752
+      },
+      "tundra": {
+        "accuracy": 0.8299999833106995,
+        "diversity": 0.4883991777896881,
+        "reference_diversity": 0.49538126587867737,
+        "diversity_ratio": 0.9859056275036868
+      }
+    },
+    "kid": 0.09572076797485352,
+    "kid_std": 0.008014759980142117,
+    "variant": "pixel_ddpm1000",
+    "stage": "pixel",
+    "steps": 1000,
+    "guidance": 3.0,
+    "latency_seconds": 4.184256182557775,
+    "generation_devices": "NVIDIA L4",
+    "latency_by_device": {
+      "NVIDIA L4": {
+        "images": 900,
+        "seconds": 3765.830564301997,
+        "seconds_per_image": 4.184256182557775
+      }
+    },
+    "evaluation_device": "NVIDIA L4",
+    "training_seconds": 4871.895105022993,
+    "peak_bytes": 75427328,
+    "best_epoch": 40,
+    "parameters": 1712652,
+    "inference_parameters": 1712652
+  }
+]

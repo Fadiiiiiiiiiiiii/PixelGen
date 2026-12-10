@@ -17,12 +17,39 @@ class Schedule:
         return weight.sqrt() * clean + (1 - weight).sqrt() * noise
 
     def loss(self, model, images, labels, condition_dropout):
+        return F.mse_loss(*self.prediction(model, images, labels, condition_dropout)[:2])
+
+    def prediction(self, model, images, labels, condition_dropout):
         time = torch.randint(self.steps, (len(images),), device=images.device)
         noise = torch.randn_like(images)
         hide = torch.rand(len(images), device=images.device) < condition_dropout
         labels = labels.masked_fill(hide, model.null_label)
-        predicted = model(self.add_noise(images, time, noise), time, labels)
-        return F.mse_loss(predicted.float(), noise.float())
+        noisy = self.add_noise(images, time, noise)
+        predicted = model(noisy, time, labels)
+        return predicted.float(), noise.float(), noisy.float(), self.bar[time, None, None, None]
+
+    def landscape_losses(self, model, images, labels, condition_dropout, options):
+        predicted, noise, noisy, alpha = self.prediction(model, images, labels, condition_dropout)
+        epsilon_mse = F.mse_loss(predicted, noise)
+        # Limit the clean-image objective to a stable, informative noise range.
+        eligible = ((alpha >= 0.20) & (alpha <= 0.92)).float()
+        clean = (noisy - (1 - alpha).sqrt() * predicted) / alpha.clamp_min(0.20).sqrt()
+        error = clean - images.float()
+
+        pooled = F.avg_pool2d(error, 8).abs().mean(dim=(1, 2, 3))
+        layout = (pooled * eligible.flatten()).sum() / eligible.sum().clamp_min(1)
+
+        # Penalize jitter only inside neighborhoods that are smooth in the reference.
+        target = images.float()
+        local_range = F.max_pool2d(target, 3, 1, 1) + F.max_pool2d(-target, 3, 1, 1)
+        flat = (local_range.amax(dim=1, keepdim=True) < options["flat_threshold"]) * eligible
+        horizontal = flat[..., 1:] * flat[..., :-1]
+        vertical = flat[..., 1:, :] * flat[..., :-1, :]
+        dx = ((error[..., 1:] - error[..., :-1]).abs() * horizontal).sum()
+        dy = ((error[..., 1:, :] - error[..., :-1, :]).abs() * vertical).sum()
+        smooth = (dx + dy) / ((horizontal.sum() + vertical.sum()) * target.shape[1]).clamp_min(1)
+        total = epsilon_mse + options["layout_weight"] * layout + options["smooth_weight"] * smooth
+        return {"total": total, "epsilon_mse": epsilon_mse, "layout": layout, "smooth": smooth}
 
 
 def seeded_noise(shape, seeds, device):
