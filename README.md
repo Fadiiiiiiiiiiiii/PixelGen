@@ -42,7 +42,7 @@ This quick check validates the checkpoint hashes, test split, recorded requests,
 | `checkpoints/` | Exact five final checkpoints, training histories and loss curves |
 | [notebooks/PixelGen_Colab.ipynb](notebooks/PixelGen_Colab.ipynb) | Colab workflow for the original Drive workspace |
 
-The two test galleries contain the first scheduled seed per biome for each configuration. [Sample index](results/test/samples.csv) lists the 108 individual 64 × 64 PNGs reproduced losslessly from these galleries, with their classes, seeds and output modes. The complete raw and palette image banks from the recorded benchmark are in the [original evaluation folder](https://drive.google.com/drive/folders/1bJg5eKtIiBg-9OoEcaJj1AGOCXxAtY6_). The reproduction command generates all 900 images per configuration locally. The Drive folder may require project access.
+The two test galleries contain the first scheduled seed per biome for each configuration. [Sample index](results/test/samples.csv) lists the 108 individual 64 × 64 PNGs reproduced losslessly from these galleries, with their classes, seeds and output modes. The complete raw and palette image banks from the recorded benchmark are in the [original evaluation folder](https://drive.google.com/drive/folders/1bJg5eKtIiBg-9OoEcaJj1AGOCXxAtY6_?usp=sharing). The reproduction command generates all 900 images per configuration locally. The Drive folder may require project access.
 
 ## Experimental setup
 
