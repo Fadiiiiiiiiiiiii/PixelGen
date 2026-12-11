@@ -1,5 +1,10 @@
 # PixelGen
 
+This Project has been made by :
+
+- Fadi AL MIKDAD
+- Lorenz TRABBIA
+
 PixelGen generates 64 × 64 pixel-art landscapes for nine biomes. The Streamlit studio compares conditional VAE, GAN, pixel diffusion and latent diffusion under the same request.
 
 ## Quick start
